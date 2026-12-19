@@ -221,3 +221,8 @@ export function apply(ctx: Context, config: WatchmanConfig): void {
     toolsCtx.effect(() => toolsCtx.tools.register(setIntervalTool))
   })
 }
+
+/** Test API added for TS logical release verification. */
+export function tsSemverTestApi(): string {
+  return 'semver-v2'
+}
