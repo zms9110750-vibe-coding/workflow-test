@@ -10,4 +10,7 @@ public class Tests
 
     [Fact]
     public void ArithmeticTest() => Assert.Equal(2, 1 + 1);
+
+    [Fact]
+    public void FailingTest() => Assert.Equal(1, 2);
 }
