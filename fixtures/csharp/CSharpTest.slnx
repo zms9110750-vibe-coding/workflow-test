@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="LibA/LibA.csproj" />
+  <Folder Name="src">
+    <Project Path="LibB/LibB.csproj" />
+    <Project Path="App/App.csproj" />
+  </Folder>
+  <Project Path="LibA.Tests/LibA.Tests.csproj" />
+</Solution>
