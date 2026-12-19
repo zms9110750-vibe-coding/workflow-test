@@ -1,27 +1,34 @@
 name: ci
 on:
-  push:
-    branches: [master]
   pull_request:
+    types: [opened, synchronize, reopened, closed]
 permissions:
   contents: read
+  actions: write
+  issues: read
+  pull-requests: read
 jobs:
-  test:
+  compile-check:
+    name: compile-check
+    if: ${{ github.event.action != 'closed' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: zms9110750-vibe-coding/.github/actions/compile@yaml-test
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm test
-      - run: npm run check:client
-      - run: npm version "$(node -p "require('./package.json').version")-ci.${GITHUB_RUN_NUMBER}" --no-git-tag-version
-      - run: npm pack
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dsh-watchman-ci-${{ github.run_number }}
-          path: '*.tgz'
-          retention-days: 30
+          language: ts
+          paths: ''
+  ci:
+    name: ci
+    if: ${{ github.event.action == 'closed' && github.event.pull_request.merged == true }}
+    uses: zms9110750-vibe-coding/.github/.github/workflows/pipeline.yml@yaml-test
+    with:
+      stage: ci
+      language: ts
+      paths: ''
+      mode: runtime-dependent
+      platforms: '[]'
+      semver: false
+      version-source: auto
+      version: ''
+      version-metadata: ''
