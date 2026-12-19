@@ -11,3 +11,5 @@
 第六轮：验证 gh release upload。
 
 第七轮：测试共享工作流 dev/pre/rc 发布。
+
+第八轮：测试指定项目路径。
