@@ -79,7 +79,7 @@ jobs:
       contents: write
       actions: write
       issues: write
-    uses: zms9110750-vibe-coding/.github/.github/workflows/pipeline.yml@main
+    uses: zms9110750-vibe-coding/.github/.github/workflows/pipeline.yml@issues/2
     with:
       stage: ci
       language: ts
